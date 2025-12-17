@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Quiet Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <span class="logo">The Quiet Page</span>
+        <button id="btn-help" class="icon-btn" aria-label="How it works">?</button>
+    </header>
+
+    <main class="container">
+        <h1 id="prompt-text">Write what you can’t send.</h1>
+
+        <div class="input-wrapper">
+            <textarea id="thought-input" spellcheck="false"></textarea>
+            <div id="cursor-ghost" aria-hidden="true"></div>
+        </div>
+
+        <div class="actions" id="action-bar">
+            <button id="btn-release" class="btn-text">Release</button>
+            <button id="btn-breathe" class="btn-text">Keep breathing</button>
+        </div>
+
+        <div id="release-message" class="hidden-message">
+            You don’t have to carry this anymore.
+        </div>
+    </main>
+
+    <div id="breathing-overlay" class="overlay hidden">
+        <div class="breathing-circle"></div>
+        <p id="breathing-text">Inhale...</p>
+    </div>
+
+    <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="btn-close-help" class="close-btn">&times;</button>
+            <h2>How it works</h2>
+            <p>This is a safe space to release what weighs you down.</p>
+            <ul>
+                <li>Write everything you can’t say.</li>
+                <li>Release it into the void.</li>
+                <li>It is never saved. It is gone forever.</li>
+                <li>Breathe and let go.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="particles.js"></script>
+</body>
+
+</html>

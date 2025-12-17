@@ -1,0 +1,499 @@
+:root {
+    /* HSL Palette */
+    --bg-color: hsl(210, 20%, 93%);
+    /* Soft Muted Blue-Grey */
+    --bg-color-dim: hsl(210, 15%, 85%);
+    /* Slightly darker for focus */
+    --text-color: hsl(210, 10%, 30%);
+    /* Dark Grey for text */
+    --text-faint: hsl(210, 10%, 60%);
+    /* Faint text */
+    --accent: hsl(210, 20%, 40%);
+
+    /* Breathing colors */
+    --circle-color: hsla(210, 30%, 60%, 0.3);
+
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+    --transition-speed: 0.6s;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: hsl(220, 20%, 15%);
+        --bg-color-dim: hsl(220, 20%, 12%);
+        --text-color: hsl(220, 10%, 80%);
+        --text-faint: hsl(220, 10%, 50%);
+        --accent: hsl(220, 20%, 70%);
+        --circle-color: hsla(220, 30%, 70%, 0.2);
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body,
+html {
+    height: 100%;
+    width: 100%;
+    font-family: var(--font-stack);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 2s ease, color 1s ease;
+    overflow: hidden;
+    /* Prevent scrolling usually */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar {
+    position: fixed;
+    /* Fixed to stay on top if we had scroll, but also good for glass effect */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 3rem;
+    /* "Little big" - larger spacing */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    /* Ensure on top of particles */
+    opacity: 1;
+    /* Start full opacity */
+    transition: all 0.5s ease;
+
+    /* Gentle glass effect */
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+    backdrop-filter: blur(2px);
+}
+
+/* Hide navbar more aggressively when writing to key focus */
+body.writing .navbar {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+}
+
+.navbar .logo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    position: relative;
+    cursor: default;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navbar .logo:hover {
+    color: var(--text-color);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.navbar .logo::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--text-color);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    transition: width 0.3s ease;
+}
+
+.navbar .logo:hover::after {
+    width: 100%;
+}
+
+.icon-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--text-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    opacity: 0.7;
+    padding: 0;
+}
+
+.icon-btn:hover {
+    color: var(--text-color);
+    border-color: var(--text-color);
+    opacity: 1;
+    transform: none;
+    /* Override default button hover */
+}
+
+body.writing .navbar {
+    opacity: 0.3;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.modal.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--bg-color);
+    padding: 2.5rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(20px);
+    transition: transform 0.5s ease;
+    text-align: left;
+}
+
+.modal.visible .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h2 {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.modal-content p {
+    font-size: 1rem;
+    color: var(--text-faint);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.modal-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-content li {
+    font-size: 0.95rem;
+    color: var(--text-faint);
+    margin-bottom: 0.5rem;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+}
+
+.modal-content li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0.5rem;
+    opacity: 0.5;
+}
+
+.close-btn:hover {
+    opacity: 1;
+    transform: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100dvh;
+    position: relative;
+}
+
+h1 {
+    font-weight: 400;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    opacity: 1;
+    transition: opacity 1s ease;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.input-wrapper {
+    width: 100%;
+    position: relative;
+    flex-grow: 0;
+    display: flex;
+    justify-content: center;
+}
+
+textarea {
+    width: 100%;
+    max-width: 600px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    min-height: 60px;
+    height: auto;
+    overflow: hidden;
+    text-align: center;
+    transition: all 0.5s ease;
+    caret-color: var(--accent);
+    cursor: text;
+}
+
+/* Make caret more visible and pulsing if possible, though standard caret is usually sufficient. 
+   We will ensure the accent color is high contrast. */
+textarea:focus {
+    /* Optional: gentle glow to show focus */
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* While active/writing */
+body.writing {
+    background-color: var(--bg-color-dim);
+}
+
+body.writing h1 {
+    opacity: 0.4;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+textarea::placeholder {
+    opacity: 0;
+}
+
+.actions {
+    margin-top: 3rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+    display: flex;
+    gap: 2rem;
+}
+
+body.has-content .actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+button {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-faint);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding: 0.5rem 1rem;
+    opacity: 0.8;
+}
+
+button:hover {
+    color: var(--text-color);
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+/* Animations helpers */
+.drifting-text span {
+    display: inline-block;
+    animation: driftUp 2s forwards ease-in-out;
+}
+
+@keyframes driftUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(var(--r));
+    }
+}
+
+@keyframes driftDown {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(100px) rotate(var(--r));
+    }
+}
+
+@keyframes driftScatter {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}
+
+.hidden-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    width: 100%;
+}
+
+.show-message {
+    opacity: 1;
+}
+
+/* Breathing Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+    z-index: 100;
+}
+
+/* Breathing Border Effect */
+.overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 0px solid var(--circle-color);
+    transition: border-width 0.5s ease;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.overlay.visible::before {
+    animation: borderBreathe 8s infinite ease-in-out;
+}
+
+@keyframes borderBreathe {
+
+    0%,
+    100% {
+        border-width: 0px;
+        opacity: 0.3;
+    }
+
+    50% {
+        border-width: 20px;
+        opacity: 0.6;
+    }
+}
+
+.overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Breathing Border for Writing State */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 0px solid var(--circle-color);
+    transition: all 0.5s ease;
+    pointer-events: none;
+    box-sizing: border-box;
+    z-index: 50;
+}
+
+body.writing::before {
+    animation: borderBreathe 8s infinite ease-in-out;
+}
+
+.breathing-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: var(--circle-color);
+    transform: scale(1);
+    margin-bottom: 2rem;
+}
+
+.breathe-anim {
+    animation: breathe 8s infinite ease-in-out;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(2.5);
+        opacity: 0.8;
+    }
+}
+
+#breathing-text {
+    font-size: 1.2rem;
+    color: var(--text-faint);
+    opacity: 0;
+    transition: opacity 1s ease;
+}
